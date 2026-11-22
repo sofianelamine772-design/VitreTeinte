@@ -10,7 +10,7 @@ const perks = [
 ];
 
 const steps = [
-  { title: "Contact & devis", text: "Envoyez-nous le modèle de votre véhicule par WhatsApp, Snapchat ou via le formulaire. Devis gratuit et rapide." },
+  { title: "Contact & devis", text: "Envoyez-nous le modèle de votre véhicule par WhatsApp ou Snapchat. Devis gratuit et rapide." },
   { title: "Choix du film", text: "On vous conseille sur la teinte et le type de film selon vos envies et la réglementation." },
   { title: "Préparation", text: "Nettoyage minutieux des vitres et découpe du film sur mesure, au millimètre." },
   { title: "Pose & finition", text: "Thermoformage et pose à la main. Contrôle qualité, puis vous repartez avec style." },

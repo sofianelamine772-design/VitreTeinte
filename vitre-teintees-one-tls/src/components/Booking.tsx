@@ -73,7 +73,7 @@ export default function Booking({ hideHeading = false }: { hideHeading?: boolean
           })
           .catch(() => setState("error"));
       },
-      { rootMargin: "300px 0px" },
+      { rootMargin: "1200px 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -108,7 +108,7 @@ export default function Booking({ hideHeading = false }: { hideHeading?: boolean
               </h3>
               <div className="mt-6 space-y-4 text-sm text-white/70">
                 <p className="flex items-center gap-3">
-                  <Clock className="h-5 w-5 text-gold" /> 1h15 de créneau réservé
+                  <Clock className="h-5 w-5 text-gold" /> Durée selon la prestation choisie
                 </p>
                 <p className="flex items-center gap-3">
                   <MapPin className="h-5 w-5 text-gold" /> {site.area}
@@ -157,17 +157,20 @@ export default function Booking({ hideHeading = false }: { hideHeading?: boolean
               )}
 
               {state !== "ready" && state !== "error" && (
-                <div className="absolute inset-0 z-10 flex flex-col gap-4 bg-coal p-8" aria-hidden="true">
-                  <div className="h-6 w-1/2 animate-pulse rounded-lg bg-white/5" />
-                  <div className="h-4 w-1/3 animate-pulse rounded-lg bg-white/5" />
-                  <div className="mt-6 grid flex-1 grid-cols-7 gap-3">
-                    {Array.from({ length: 35 }).map((_, i) => (
-                      <div key={i} className="aspect-square animate-pulse rounded-full bg-white/[0.04]" />
-                    ))}
+                <div
+                  className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-6 bg-coal p-8"
+                  role="status"
+                  aria-live="polite"
+                >
+                  <span className="relative grid h-20 w-20 place-items-center">
+                    <span className="absolute inset-0 rounded-full border-4 border-white/10" />
+                    <span className="calendly-spinner absolute inset-0 rounded-full border-4 border-transparent border-t-gold border-r-gold/60" />
+                    <Clock className="h-7 w-7 text-gold" />
+                  </span>
+                  <div className="text-center">
+                    <p className="font-semibold text-white">Chargement du calendrier…</p>
+                    <p className="mt-1.5 text-sm text-white/45">Vos créneaux disponibles arrivent dans un instant.</p>
                   </div>
-                  <p className="text-center text-xs uppercase tracking-[0.3em] text-white/30">
-                    Chargement du calendrier…
-                  </p>
                 </div>
               )}
 

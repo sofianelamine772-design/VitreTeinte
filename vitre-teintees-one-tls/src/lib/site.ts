@@ -7,7 +7,7 @@ export const site = {
   area: "Toulouse & Haute-Garonne (31)",
   snapchat: "AUTO-TLS31",
   snapchatUrl: "https://www.snapchat.com/add/auto-tls31",
-  calendlyUrl: "https://calendly.com/onetls/75min",
+  calendlyUrl: "https://calendly.com/onetls/nouvelle-reunion",
   // TODO: remplacer par le vrai numéro WhatsApp, format international sans « + » ni espaces
   whatsapp: "33600000000",
   // TODO: renseigner les vraies coordonnées

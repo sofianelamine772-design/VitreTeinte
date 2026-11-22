@@ -1,4 +1,4 @@
-// Tarifs — à modifier ici, ils sont repris sur la page Tarifs, l'accueil et le formulaire de contact.
+// Tarifs — à modifier ici, ils sont repris sur la page Tarifs et l'accueil.
 export type Offer = {
   name: string;
   detail?: string;

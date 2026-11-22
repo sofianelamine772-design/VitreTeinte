@@ -50,6 +50,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr">
+      <head>
+        {/* Connexions ouvertes d'avance pour accélérer l'affichage du calendrier Calendly */}
+        <link rel="preconnect" href="https://assets.calendly.com" crossOrigin="" />
+        <link rel="preconnect" href="https://calendly.com" />
+        <link rel="preload" as="script" href="https://assets.calendly.com/assets/external/widget.js" />
+      </head>
       <body className={`${display.variable} ${sans.variable} antialiased`}>
         <Navbar />
         <main>{children}</main>

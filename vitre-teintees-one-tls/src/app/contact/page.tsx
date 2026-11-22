@@ -4,7 +4,7 @@ import Contact from "@/components/Contact";
 import Booking from "@/components/Booking";
 import SectionHeading from "@/components/SectionHeading";
 
-export const metadata: Metadata = { title: "Contact — Vitre Teintées One TLS", description: "Contactez-nous par WhatsApp, Snapchat ou formulaire." };
+export const metadata: Metadata = { title: "Contact — Vitre Teintées One TLS", description: "Contactez-nous par WhatsApp ou Snapchat, ou réservez votre créneau en ligne." };
 
 export default function Page() {
   return (

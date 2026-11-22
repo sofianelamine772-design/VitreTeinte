@@ -184,3 +184,13 @@ input[type="range"].tint-range::-moz-range-thumb {
     overflow-x: auto;
   }
 }
+
+/* Anneau de chargement du calendrier (reste visible même si les animations sont réduites) */
+.calendly-spinner {
+  animation: calendly-spin 0.9s linear infinite !important;
+}
+@keyframes calendly-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
