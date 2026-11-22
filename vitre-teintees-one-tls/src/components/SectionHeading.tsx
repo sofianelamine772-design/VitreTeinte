@@ -11,7 +11,7 @@ export default function SectionHeading({ eyebrow, title, highlight, text }: Prop
   return (
     <Reveal className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
       <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-gold">{eyebrow}</p>
-      <h2 className="font-display text-[1.2rem] uppercase leading-snug sm:text-3xl">
+      <h2 className="font-display text-[1.7rem] uppercase leading-[1.1] sm:text-[2.6rem]">
         <span className="text-chrome">{title}</span>
         {highlight && (
           <>

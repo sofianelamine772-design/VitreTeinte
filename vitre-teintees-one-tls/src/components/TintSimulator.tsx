@@ -1,7 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import CarScene, { paints } from "./CarScene";
+import CarGolfR, { golfPaints } from "./CarGolfR";
+import CarBmw, { bmwPaints } from "./CarBmw";
+
+const models = [
+  { id: "bmw", name: "BMW Série 1", paints: bmwPaints },
+  { id: "golf", name: "Golf 8 R", paints: golfPaints },
+] as const;
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
@@ -29,8 +35,10 @@ export default function TintSimulator({ hideHeading = false }: { hideHeading?: b
   const [vlt, setVlt] = useState(20);
   const [front, setFront] = useState(70);
   const [compare, setCompare] = useState(false);
-  const [paintId, setPaintId] = useState(paints[0].id);
-  const paint = paints.find((p) => p.id === paintId) ?? paints[0];
+  const [modelId, setModelId] = useState<(typeof models)[number]["id"]>("bmw");
+  const model = models.find((m) => m.id === modelId) ?? models[0];
+  const [paintIdx, setPaintIdx] = useState(0);
+  const paint = model.paints[paintIdx] ?? model.paints[0];
   const opacity = toOpacity(vlt);
   const frontOpacity = toOpacity(front);
   const frontLegal = front >= LEGAL_FRONT_MIN;
@@ -49,7 +57,30 @@ export default function TintSimulator({ hideHeading = false }: { hideHeading?: b
         <div className="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
           <Reveal>
             <div className="border-gold-gradient rounded-[2rem] p-4 sm:p-8">
-              <CarScene paint={paint} rearOpacity={compare ? 0 : opacity} frontOpacity={compare ? 0 : frontOpacity} />
+              <div className="mb-3 inline-flex rounded-full border border-white/10 bg-ink/60 p-1" role="tablist" aria-label="Modèle de véhicule">
+                {models.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={m.id === modelId}
+                    onClick={() => {
+                      setModelId(m.id);
+                      setPaintIdx(0);
+                    }}
+                    className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                      m.id === modelId ? "bg-gold text-ink" : "text-white/60 hover:text-white"
+                    }`}
+                  >
+                    {m.name}
+                  </button>
+                ))}
+              </div>
+              {modelId === "bmw" ? (
+                <CarBmw paint={paint} rearOpacity={compare ? 0 : opacity} frontOpacity={compare ? 0 : frontOpacity} />
+              ) : (
+                <CarGolfR paint={paint} rearOpacity={compare ? 0 : opacity} frontOpacity={compare ? 0 : frontOpacity} />
+              )}
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap gap-2 text-xs font-medium">
                   <span className="rounded-full border border-white/10 bg-ink/60 px-3 py-1.5 text-white/70">
@@ -69,19 +100,19 @@ export default function TintSimulator({ hideHeading = false }: { hideHeading?: b
                 </button>
               </div>
               <div className="mt-4 flex items-center gap-3" role="radiogroup" aria-label="Couleur de la carrosserie">
-                <span className="text-[11px] uppercase tracking-[0.25em] text-white/45">Golf 8 R · {paint.name}</span>
+                <span className="text-[11px] uppercase tracking-[0.25em] text-white/45">{model.name} · {paint.name}</span>
                 <div className="ml-auto flex gap-2">
-                  {paints.map((p) => (
+                  {model.paints.map((p, i) => (
                     <button
                       key={p.id}
                       type="button"
                       role="radio"
-                      aria-checked={p.id === paintId}
+                      aria-checked={i === paintIdx}
                       aria-label={p.name}
                       title={p.name}
-                      onClick={() => setPaintId(p.id)}
+                      onClick={() => setPaintIdx(i)}
                       className={`h-7 w-7 rounded-full border-2 transition ${
-                        p.id === paintId ? "scale-110 border-gold" : "border-white/20 hover:border-white/50"
+                        i === paintIdx ? "scale-110 border-gold" : "border-white/20 hover:border-white/50"
                       }`}
                       style={{ background: `linear-gradient(135deg, ${p.light}, ${p.mid} 60%, ${p.dark})` }}
                     />

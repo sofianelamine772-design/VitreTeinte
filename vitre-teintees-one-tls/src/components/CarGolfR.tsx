@@ -2,7 +2,7 @@ import { memo } from "react";
 
 export type Paint = { id: string; name: string; light: string; mid: string; dark: string };
 
-export const paints: Paint[] = [
+export const golfPaints: Paint[] = [
   { id: "lapiz", name: "Bleu Lapiz", light: "#4478e6", mid: "#0f3a9a", dark: "#040d30" },
   { id: "noir", name: "Noir Deep", light: "#62646d", mid: "#202126", dark: "#08080a" },
   { id: "dytona", name: "Gris Dytona", light: "#a9adb6", mid: "#555963", dark: "#1b1c21" },
@@ -60,7 +60,7 @@ function Wheel({ cx }: { cx: number }) {
   );
 }
 
-function CarScene({ rearOpacity, frontOpacity, paint = paints[0] }: Props) {
+function CarGolfR({ rearOpacity, frontOpacity, paint = golfPaints[0] }: Props) {
   return (
     <svg viewBox="0 -6 940 408" className="w-full" role="img" aria-label={`Volkswagen Golf 8 R ${paint.name}, aperçu de la teinte`}>
       <defs>
@@ -278,4 +278,4 @@ function CarScene({ rearOpacity, frontOpacity, paint = paints[0] }: Props) {
   );
 }
 
-export default memo(CarScene);
+export default memo(CarGolfR);

@@ -1,93 +1,73 @@
 import Link from "next/link";
+import { pricing } from "@/lib/pricing";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
-import { Check } from "./Icons";
-
-// TODO: ajuster les tarifs réels
-const plans = [
-  {
-    name: "Citadine",
-    example: "Clio, 208, Polo…",
-    price: "149",
-    features: ["Lunette arrière", "Vitres arrière", "Film carbone teinté", "Anti-UV 99 %"],
-  },
-  {
-    name: "Berline / Compacte",
-    example: "Golf, Série 1, A3, Classe A…",
-    price: "179",
-    featured: true,
-    features: ["Lunette arrière", "Vitres arrière + custodes", "Film carbone teinté", "Anti-UV 99 %", "Garantie pose"],
-  },
-  {
-    name: "SUV / Break",
-    example: "3008, Tiguan, X1, Q3…",
-    price: "219",
-    features: ["Lunette arrière", "Vitres arrière + custodes", "Film carbone teinté", "Anti-UV 99 %"],
-  },
-];
+import { Arrow, Clock } from "./Icons";
 
 export default function Pricing({ hideHeading = false }: { hideHeading?: boolean }) {
   return (
     <section id="tarifs" className="relative bg-coal py-16 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        {!hideHeading && (<SectionHeading
-          eyebrow="Tarifs"
-          title="Des prix"
-          highlight="transparents"
-          text="Tarifs indicatifs pour une pose complète de l'arrière du véhicule. Le prix exact dépend du modèle : demandez votre devis gratuit."
-        />)}
+        {!hideHeading && (
+          <SectionHeading
+            eyebrow="Tarifs"
+            title="Des prix"
+            highlight="transparents"
+            text="Un prix fixe par prestation, avec la durée de pose. Réservez votre créneau en ligne."
+          />
+        )}
 
-        <div className="grid items-stretch gap-6 lg:grid-cols-3">
-          {plans.map((p, i) => (
-            <Reveal key={p.name} delay={i * 120} className="h-full">
-              <div
-                className={`relative flex h-full flex-col rounded-2xl p-8 sm:p-10 ${
-                  p.featured
-                    ? "border border-gold/50 bg-coal lg:-translate-y-4"
-                    : "border border-white/10 bg-ink/50"
-                }`}
-              >
-                {p.featured && (
-                  <span className="bg-gold absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-4 py-1 text-[11px] font-bold uppercase tracking-wider text-ink">
-                    Le plus demandé
-                  </span>
-                )}
-                <h3 className="text-lg font-semibold text-white">{p.name}</h3>
-                <p className="mt-1 text-sm text-white/45">{p.example}</p>
-                <p className="mt-8 flex items-baseline gap-2">
-                  <span className="text-sm text-white/50">dès</span>
-                  <span className={`font-display text-5xl ${p.featured ? "text-gold" : "text-chrome"}`}>
-                    {p.price}€
-                  </span>
-                </p>
-                <ul className="mt-8 flex-1 space-y-3.5">
-                  {p.features.map((f) => (
-                    <li key={f} className="flex items-center gap-3 text-white/75">
-                      <Check className="h-4 w-4 shrink-0 text-gold" />
-                      {f}
+        <div className="grid items-start gap-6 lg:grid-cols-3">
+          {pricing.map((group, gi) => (
+            <Reveal key={group.title} delay={gi * 120} className="h-full">
+              <div className="h-full rounded-2xl border border-white/10 bg-ink/50 p-5 sm:p-7">
+                <h3 className="font-display text-sm uppercase text-gold">{group.title}</h3>
+                <ul className="mt-5 space-y-3">
+                  {group.offers.map((o) => (
+                    <li
+                      key={o.name}
+                      className={`relative rounded-xl border p-4 ${
+                        o.promo ? "border-gold/60 bg-gold/[0.08]" : "border-white/[0.08] bg-coal"
+                      }`}
+                    >
+                      {o.promo && (
+                        <span className="bg-gold absolute -top-2.5 right-4 rounded-full px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ink">
+                          Promo
+                        </span>
+                      )}
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="min-w-0">
+                          <p className="font-semibold text-white">{o.name}</p>
+                          {o.detail && <p className="mt-1 text-sm leading-snug text-white/50">{o.detail}</p>}
+                          {o.duration && (
+                            <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-white/45">
+                              <Clock className="h-3.5 w-3.5 text-gold" />
+                              {o.duration}
+                            </p>
+                          )}
+                        </div>
+                        <p className={`shrink-0 font-display text-2xl ${o.promo ? "text-gold" : "text-chrome"}`}>
+                          {o.price}€
+                        </p>
+                      </div>
                     </li>
                   ))}
                 </ul>
-                <Link
-                  href="/reservation"
-                  className={`mt-10 block rounded-full py-3.5 text-center font-bold transition ${
-                    p.featured
-                      ? "bg-gold text-ink hover:brightness-110"
-                      : "border border-white/15 text-white hover:border-gold/60 hover:text-gold-light"
-                  }`}
-                >
-                  Réserver
-                </Link>
               </div>
             </Reveal>
           ))}
         </div>
 
         <Reveal>
-          <p className="mt-12 text-center text-sm text-white/50">
-            Option <span className="text-gold-light">film céramique athermique</span> disponible ·
-            Dépose d&apos;ancien film sur devis · Bâtiments et vitrines sur devis
-          </p>
+          <div className="mt-10 flex flex-col items-center gap-4 text-center">
+            <Link
+              href="/reservation"
+              className="bg-gold group inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 font-bold text-ink transition hover:brightness-110"
+            >
+              Réserver un créneau
+              <Arrow className="h-4 w-4 transition group-hover:translate-x-1" />
+            </Link>
+          </div>
         </Reveal>
       </div>
     </section>

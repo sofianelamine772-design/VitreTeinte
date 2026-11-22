@@ -3,12 +3,12 @@ import PageHeader from "@/components/PageHeader";
 import Pricing from "@/components/Pricing";
 import CtaBand from "@/components/CtaBand";
 
-export const metadata: Metadata = { title: "Tarifs — Vitre Teintées One TLS", description: "Tarifs de pose de vitres teintées à Toulouse, dès 149 €." };
+export const metadata: Metadata = { title: "Tarifs — Vitre Teintées One TLS", description: "Tarifs à Toulouse : toutes les vitres teintées à 99 €, pack arrière 75 €, phares, covering et plus." };
 
 export default function Page() {
   return (
     <>
-      <PageHeader eyebrow="Tarifs" title="Des prix" highlight="transparents" text="Tarifs indicatifs, devis gratuit selon votre modèle." />
+      <PageHeader eyebrow="Tarifs" title="Des prix" highlight="transparents" text="Un prix fixe par prestation, avec la durée de pose." />
       <Pricing hideHeading />
       <CtaBand />
     </>

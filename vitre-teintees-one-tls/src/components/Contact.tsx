@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { site, whatsappUrl } from "@/lib/site";
+import { pricing } from "@/lib/pricing";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { Arrow, Check, Clock, Mail, MapPin, Phone, Snapchat, WhatsApp } from "./Icons";
@@ -25,7 +26,7 @@ const channels = [
   },
 ];
 
-const services = ["Vitres teintées auto", "Film athermique", "Film sécurité", "Bâtiment / vitrine", "Dépose d'ancien film"];
+const services = [...pricing.flatMap((g) => g.offers.map((o) => `${o.name} (${o.price} €)`)), "Autre demande"];
 const tints = ["5 % (Limo)", "20 % (Foncé)", "35 % (Moyen)", "50 % (Léger)", "Je ne sais pas encore"];
 
 const inputCls =

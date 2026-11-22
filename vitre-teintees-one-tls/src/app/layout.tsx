@@ -1,20 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Syncopate, Barlow } from "next/font/google";
+import { Archivo, Manrope } from "next/font/google";
 import "./globals.css";
 import { site, whatsappUrl } from "@/lib/site";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Snapchat, WhatsApp } from "@/components/Icons";
 
-const display = Syncopate({
+const display = Archivo({
   variable: "--font-display-face",
-  weight: ["400", "700"],
   subsets: ["latin"],
+  axes: ["wdth"],
 });
 
-const sans = Barlow({
+const sans = Manrope({
   variable: "--font-sans-face",
-  weight: ["400", "500", "600", "700", "800"],
   subsets: ["latin"],
 });
 

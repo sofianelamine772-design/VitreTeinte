@@ -5,7 +5,7 @@ import { Plus } from "./Icons";
 const faqs = [
   {
     q: "Combien de temps dure la pose ?",
-    a: "Comptez en moyenne 1h30 à 3h selon le véhicule et le nombre de vitres. Vous pouvez attendre sur place ou revenir récupérer votre voiture.",
+    a: "Comptez environ 1h30 pour toutes les vitres, 1h pour le pack arrière et 30 minutes pour les 2 vitres avant. Vous pouvez attendre sur place ou revenir récupérer votre voiture.",
   },
   {
     q: "Puis-je baisser mes vitres juste après ?",
