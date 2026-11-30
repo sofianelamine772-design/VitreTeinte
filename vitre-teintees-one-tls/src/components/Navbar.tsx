@@ -47,7 +47,7 @@ export default function Navbar() {
         <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8 lg:h-20">
           <Link href="/" onClick={close} className="flex items-center gap-3" aria-label="Accueil">
             <Image
-              src="/images/logo-sm.avif"
+              src="/images/dz-logo-sm.avif"
               alt=""
               width={44}
               height={44}

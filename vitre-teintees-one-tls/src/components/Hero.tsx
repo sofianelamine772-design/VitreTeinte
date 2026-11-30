@@ -15,7 +15,19 @@ const trust = ["Films haute qualité garantis", "Pose sans bulles", "Sur rendez-
 export default function Hero() {
   return (
     <section id="top" className="relative isolate overflow-hidden pt-24 sm:pt-28 lg:pt-36">
-      {/* Fond : halo doré + trame fine */}
+      {/* Fond : logo en filigrane, halo doré + trame fine */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <Image
+          src="/images/dz-logo.avif"
+          alt=""
+          width={960}
+          height={960}
+          priority
+          sizes="(min-width: 1024px) 900px, 130vw"
+          className="absolute left-1/2 top-1/2 w-[130vw] max-w-none -translate-x-1/2 -translate-y-[55%] opacity-[0.16] [mask-image:radial-gradient(circle,#000_45%,transparent_70%)] sm:w-[56rem]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-transparent to-ink" />
+      </div>
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_50%_at_75%_20%,rgba(212,166,74,0.14),transparent_70%)]" />
       <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.35] [background-image:linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_30%,#000,transparent_75%)]" />
 

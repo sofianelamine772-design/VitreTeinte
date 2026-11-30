@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     title: `${site.name} — ${site.subName} à ${site.city}`,
     siteName: site.name,
     description: "Protection · Confort · Élégance. Pose de films teintés homologués.",
-    images: ["/images/logo-og.png"],
+    images: ["/images/dz-logo-og.png"],
     locale: "fr_FR",
     type: "website",
   },

@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-12 sm:px-8 sm:py-16 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-4">
-            <Image src="/images/logo-sm.avif" alt={site.name} width={64} height={64} className="h-16 w-16 rounded-full" />
+            <Image src="/images/dz-logo-sm.avif" alt={site.name} width={64} height={64} className="h-16 w-16 rounded-full" />
             <div className="font-display uppercase leading-tight tracking-wider">
               <span className="text-gold">DZ </span>
               <span className="text-chrome">Auto France 31</span>
