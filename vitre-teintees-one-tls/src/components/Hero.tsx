@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site, whatsappUrl } from "@/lib/site";
-import { Arrow, Check, Clock, WhatsApp } from "./Icons";
+import { Arrow, Check, WhatsApp } from "./Icons";
 
 const stats = [
   { value: "99 %", label: "des UV bloqués" },
@@ -14,24 +14,12 @@ const trust = ["Films haute qualité garantis", "Pose sans bulles", "Sur rendez-
 
 export default function Hero() {
   return (
-    <section id="top" className="relative isolate overflow-hidden pt-24 sm:pt-28 lg:pt-36">
-      {/* Fond : logo en filigrane, halo doré + trame fine */}
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <Image
-          src="/images/dz-logo.avif"
-          alt=""
-          width={960}
-          height={960}
-          priority
-          sizes="(min-width: 1024px) 900px, 130vw"
-          className="absolute left-1/2 top-1/2 w-[130vw] max-w-none -translate-x-1/2 -translate-y-[55%] opacity-[0.16] [mask-image:radial-gradient(circle,#000_45%,transparent_70%)] sm:w-[56rem]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-transparent to-ink" />
-      </div>
+    <section id="top" className="relative isolate overflow-hidden pt-20 sm:pt-28 lg:pt-36">
+      {/* Fond : halo doré + trame fine */}
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_50%_at_75%_20%,rgba(212,166,74,0.14),transparent_70%)]" />
       <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.35] [background-image:linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_30%,#000,transparent_75%)]" />
 
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 sm:px-8 sm:pb-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:pb-28">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 pb-16 sm:px-8 sm:pb-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:pb-28">
         <div className="text-center lg:text-left">
           <p className="inline-flex items-center gap-2.5 rounded-full border border-gold/30 bg-gold/[0.07] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-light">
             <span className="h-1.5 w-1.5 rounded-full bg-gold" />
@@ -77,38 +65,18 @@ export default function Hero() {
           </ul>
         </div>
 
-        {/* Visuel : deux réalisations superposées + pastille promo */}
-        <div className="relative mx-auto h-[25rem] w-full max-w-[22rem] sm:h-[30rem] sm:max-w-[26rem]">
-          <div className="absolute right-0 top-0 w-[58%] rotate-[5deg] overflow-hidden rounded-3xl border border-white/10 shadow-2xl shadow-black/70">
-            <Image
-              src="/images/realisation-3.avif"
-              alt="Porsche Cayenne blanc avec vitres arrière teintées"
-              width={900}
-              height={1600}
-              sizes="(min-width: 640px) 240px, 200px"
-              className="h-auto w-full"
-            />
-          </div>
-          <div className="absolute bottom-0 left-0 w-[62%] -rotate-[4deg] overflow-hidden rounded-3xl border border-gold/40 shadow-2xl shadow-black/80">
-            <Image
-              src="/images/realisation-2.avif"
-              alt="Audi A3 grise avec vitres arrière teintées"
-              width={900}
-              height={1600}
-              priority
-              sizes="(min-width: 640px) 260px, 220px"
-              className="h-auto w-full"
-            />
-          </div>
-          <div className="absolute -left-2 top-6 rounded-2xl border border-gold/40 bg-ink/95 px-4 py-3 shadow-xl shadow-black/60 sm:-left-6">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold">Promo</p>
-            <p className="font-display text-2xl text-white">99 €</p>
-            <p className="text-xs text-white/55">toutes les vitres</p>
-          </div>
-          <div className="absolute -right-1 bottom-10 flex items-center gap-2 rounded-full border border-white/10 bg-ink/95 px-4 py-2.5 text-xs font-semibold text-white shadow-xl shadow-black/60 sm:-right-4">
-            <Clock className="h-4 w-4 text-gold" />
-            Pose en 1h30
-          </div>
+        {/* Logo en grand : premier élément visible sur mobile */}
+        <div className="relative order-first mx-auto w-[78vw] max-w-[22rem] sm:max-w-[26rem] lg:order-none lg:w-full lg:max-w-[32rem]">
+          <div className="pointer-events-none absolute inset-0 -z-10 scale-110 rounded-full bg-[radial-gradient(circle,rgba(212,166,74,0.22),transparent_65%)]" />
+          <Image
+            src="/images/dz-logo.avif"
+            alt={`Logo ${site.name}`}
+            width={960}
+            height={960}
+            priority
+            sizes="(min-width: 1024px) 512px, 78vw"
+            className="h-auto w-full rounded-full"
+          />
         </div>
       </div>
 
