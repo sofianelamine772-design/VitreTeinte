@@ -1,13 +1,15 @@
 // Informations de l'entreprise — à modifier ici, elles sont utilisées sur tout le site.
 export const site = {
-  name: "Vitre Teintées One TLS",
-  shortName: "One TLS",
+  name: "DZ Auto France 31",
+  shortName: "DZ Auto",
+  // Ancien nom, toujours affiché sous la marque
+  subName: "Vitres Teintées 31",
   tagline: "Protection · Confort · Élégance",
   city: "Toulouse",
   area: "Toulouse & Haute-Garonne (31)",
   snapchat: "AUTO-TLS31",
   snapchatUrl: "https://www.snapchat.com/add/auto-tls31",
-  calendlyUrl: "https://calendly.com/onetls/nouvelle-reunion",
+  calendlyUrl: "https://calendly.com/latiguiauto-31/30min",
   // TODO: remplacer par le vrai numéro WhatsApp, format international sans « + » ni espaces
   whatsapp: "33600000000",
   // TODO: renseigner les vraies coordonnées

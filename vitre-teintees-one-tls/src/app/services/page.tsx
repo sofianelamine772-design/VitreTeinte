@@ -5,7 +5,7 @@ import Process from "@/components/Process";
 import Gallery from "@/components/Gallery";
 import CtaBand from "@/components/CtaBand";
 
-export const metadata: Metadata = { title: "Services — Vitre Teintées One TLS", description: "Films teintés, anti-UV, athermiques et sécurité pour véhicules et bâtiments à Toulouse." };
+export const metadata: Metadata = { title: "Services", description: "Films teintés, anti-UV, athermiques et sécurité pour véhicules et bâtiments à Toulouse." };
 
 export default function Page() {
   return (

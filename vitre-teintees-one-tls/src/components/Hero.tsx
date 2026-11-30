@@ -23,7 +23,7 @@ export default function Hero() {
         <div className="text-center lg:text-left">
           <p className="inline-flex items-center gap-2.5 rounded-full border border-gold/30 bg-gold/[0.07] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-light">
             <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-            Vitres teintées · {site.city}
+            {site.name} · {site.subName}
           </p>
 
           <h1 className="font-display mt-6 text-[2.5rem] uppercase leading-[1.02] sm:text-6xl lg:text-[4.6rem]">

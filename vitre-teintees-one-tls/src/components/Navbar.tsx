@@ -55,9 +55,9 @@ export default function Navbar() {
               className="h-10 w-10 rounded-full object-cover lg:h-11 lg:w-11"
             />
             <span className="font-display text-[12px] uppercase leading-tight tracking-wider sm:text-[13px]">
-              <span className="text-chrome">Vitre </span>
-              <span className="text-gold">Teintées</span>
-              <span className="block text-[9px] tracking-[0.4em] text-white/45 sm:text-[10px]">One TLS</span>
+              <span className="text-gold">DZ </span>
+              <span className="text-chrome">Auto France 31</span>
+              <span className="block text-[9px] tracking-[0.3em] text-white/45 sm:text-[10px]">{site.subName}</span>
             </span>
           </Link>
 

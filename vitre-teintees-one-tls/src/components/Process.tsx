@@ -1,3 +1,4 @@
+import { site } from "@/lib/site";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { Award, Clock, Eye, Shield } from "./Icons";
@@ -20,7 +21,7 @@ export default function Process() {
   return (
     <section className="relative py-16 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <SectionHeading eyebrow="Pourquoi One TLS" title="L'exigence" highlight="du détail" />
+        <SectionHeading eyebrow={`Pourquoi ${site.name}`} title="L'exigence" highlight="du détail" />
 
         <div className="grid gap-px overflow-hidden rounded-2xl border border-white/5 bg-white/5 sm:grid-cols-2 lg:grid-cols-4">
           {perks.map((p, i) => (

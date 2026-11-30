@@ -12,13 +12,13 @@ export default function Footer() {
           <div className="flex items-center gap-4">
             <Image src="/images/logo-sm.avif" alt={site.name} width={64} height={64} className="h-16 w-16 rounded-full" />
             <div className="font-display uppercase leading-tight tracking-wider">
-              <span className="text-chrome">Vitre </span>
-              <span className="text-gold">Teintées</span>
-              <span className="block text-xs tracking-[0.4em] text-white/50">One TLS</span>
+              <span className="text-gold">DZ </span>
+              <span className="text-chrome">Auto France 31</span>
+              <span className="block text-xs tracking-[0.3em] text-white/50">{site.subName}</span>
             </div>
           </div>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/50">
-            Pose de films teintés et solaires pour véhicules et bâtiments à {site.city}.
+            Esthétique automobile et pose de vitres teintées à {site.city}.
             {" "}{site.tagline}.
           </p>
         </div>

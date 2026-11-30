@@ -19,7 +19,10 @@ const sans = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://example.com"),
-  title: `${site.name} — Pose de vitres teintées à ${site.city}`,
+  title: {
+    default: `${site.name} — ${site.subName} à ${site.city}`,
+    template: `%s — ${site.name} · ${site.subName}`,
+  },
   description:
     "Pose de films solaires et vitres teintées homologués à Toulouse. Protection UV, confort thermique, intimité et élégance pour votre véhicule. Devis gratuit.",
   keywords: [
@@ -27,11 +30,13 @@ export const metadata: Metadata = {
     "film solaire voiture",
     "teinte vitre auto 31",
     "pose film teinté",
-    "One TLS",
+    "DZ Auto France 31",
+    "vitres teintées 31",
+    "esthétique automobile Toulouse",
   ],
-  icons: { icon: "/images/logo-og.png", apple: "/images/logo-og.png" },
   openGraph: {
-    title: `${site.name} — Vitres teintées à ${site.city}`,
+    title: `${site.name} — ${site.subName} à ${site.city}`,
+    siteName: site.name,
     description: "Protection · Confort · Élégance. Pose de films teintés homologués.",
     images: ["/images/logo-og.png"],
     locale: "fr_FR",

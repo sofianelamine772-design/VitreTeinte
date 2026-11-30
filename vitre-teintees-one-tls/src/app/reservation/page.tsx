@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import Booking from "@/components/Booking";
 
-export const metadata: Metadata = { title: "Réservation — Vitre Teintées One TLS", description: "Réservez votre pose de vitres teintées en ligne." };
+export const metadata: Metadata = { title: "Réservation", description: "Réservez votre pose de vitres teintées en ligne." };
 
 export default function Page() {
   return (
