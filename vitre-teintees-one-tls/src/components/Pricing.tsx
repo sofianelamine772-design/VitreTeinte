@@ -24,32 +24,41 @@ export default function Pricing({ hideHeading = false }: { hideHeading?: boolean
                 <h3 className="font-display text-sm uppercase text-gold">{group.title}</h3>
                 <ul className="mt-5 space-y-3">
                   {group.offers.map((o) => (
-                    <li
-                      key={o.name}
-                      className={`relative rounded-xl border p-4 ${
-                        o.promo ? "border-gold/60 bg-gold/[0.08]" : "border-white/[0.08] bg-coal"
-                      }`}
-                    >
-                      {o.promo && (
-                        <span className="bg-gold absolute -top-2.5 right-4 rounded-full px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ink">
-                          Promo
-                        </span>
-                      )}
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="min-w-0">
-                          <p className="font-semibold text-white">{o.name}</p>
-                          {o.detail && <p className="mt-1 text-sm leading-snug text-white/50">{o.detail}</p>}
-                          {o.duration && (
-                            <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-white/45">
-                              <Clock className="h-3.5 w-3.5 text-gold" />
-                              {o.duration}
+                    <li key={o.id}>
+                      <Link
+                        href={`/reservation?prestation=${o.id}#reservation`}
+                        className={`group relative block rounded-xl border p-4 transition-colors ${
+                          o.promo
+                            ? "border-gold/60 bg-gold/[0.08] hover:border-gold"
+                            : "border-white/[0.08] bg-coal hover:border-gold/50"
+                        }`}
+                      >
+                        {o.promo && (
+                          <span className="bg-gold absolute -top-2.5 right-4 rounded-full px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ink">
+                            Promo
+                          </span>
+                        )}
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="min-w-0">
+                            <p className="font-semibold text-white">{o.name}</p>
+                            {o.detail && <p className="mt-1 text-sm leading-snug text-white/50">{o.detail}</p>}
+                            <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/45">
+                              {o.duration && (
+                                <span className="inline-flex items-center gap-1.5">
+                                  <Clock className="h-3.5 w-3.5 text-gold" />
+                                  {o.duration}
+                                </span>
+                              )}
+                              <span className="inline-flex items-center gap-1 font-semibold text-gold-light transition group-hover:translate-x-0.5">
+                                Réserver <Arrow className="h-3 w-3" />
+                              </span>
                             </p>
-                          )}
+                          </div>
+                          <p className={`shrink-0 font-display text-2xl ${o.promo ? "text-gold" : "text-chrome"}`}>
+                            {o.price}€
+                          </p>
                         </div>
-                        <p className={`shrink-0 font-display text-2xl ${o.promo ? "text-gold" : "text-chrome"}`}>
-                          {o.price}€
-                        </p>
-                      </div>
+                      </Link>
                     </li>
                   ))}
                 </ul>

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { site } from "@/lib/site";
+import { calendlyFor, site } from "@/lib/site";
+import { findOffer, pricing } from "@/lib/pricing";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { Check, Clock, MapPin, Snapchat } from "./Icons";
@@ -19,13 +20,16 @@ declare global {
 }
 
 // Couleurs du site passées à Calendly pour un widget fondu dans le design
-export const calendlyUrl = `${site.calendlyUrl}?${new URLSearchParams({
-  hide_gdpr_banner: "1",
-  hide_landing_page_details: "1",
-  background_color: "0c0c0d",
-  text_color: "e9e9eb",
-  primary_color: "d4a64a",
-}).toString()}`;
+const widgetUrl = (base: string, note?: string) =>
+  `${base}?${new URLSearchParams({
+    hide_gdpr_banner: "1",
+    hide_landing_page_details: "1",
+    background_color: "0c0c0d",
+    text_color: "e9e9eb",
+    primary_color: "d4a64a",
+    // Pré-remplit la première question du formulaire Calendly, s'il y en a une
+    ...(note ? { a1: note } : {}),
+  }).toString()}`;
 
 function loadScript(): Promise<void> {
   if (window.Calendly) return Promise.resolve();
@@ -48,11 +52,15 @@ const perks = [
   "Modification ou annulation en 1 clic",
 ];
 
-export default function Booking({ hideHeading = false }: { hideHeading?: boolean }) {
+export default function Booking({ hideHeading = false, offerId }: { hideHeading?: boolean; offerId?: string }) {
   const wrapper = useRef<HTMLDivElement>(null);
   const widget = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const [booked, setBooked] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [selected, setSelected] = useState(findOffer(offerId)?.id ?? "");
+  const offer = findOffer(selected);
+  const url = widgetUrl(calendlyFor(offer?.minutes), offer ? `${offer.name} (${offer.price} €)` : undefined);
 
   // Chargement différé : le script Calendly n'est téléchargé qu'à l'approche de la section
   useEffect(() => {
@@ -62,22 +70,34 @@ export default function Booking({ hideHeading = false }: { hideHeading?: boolean
       ([entry]) => {
         if (!entry.isIntersecting) return;
         io.disconnect();
-        setState("loading");
-        loadScript()
-          .then(() => {
-            if (!widget.current || !window.Calendly) throw new Error();
-            widget.current.innerHTML = "";
-            window.Calendly.initInlineWidget({ url: calendlyUrl, parentElement: widget.current });
-            // Filet de sécurité si l'événement « event_type_viewed » n'arrive pas
-            setTimeout(() => setState((s) => (s === "loading" ? "ready" : s)), 6000);
-          })
-          .catch(() => setState("error"));
+        setVisible(true);
       },
       { rootMargin: "1200px 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
+
+  // (Re)charge le calendrier à l'ouverture et à chaque changement de prestation
+  useEffect(() => {
+    if (!visible) return;
+    let cancelled = false;
+    setState("loading");
+    loadScript()
+      .then(() => {
+        if (cancelled) return;
+        if (!widget.current || !window.Calendly) throw new Error();
+        widget.current.innerHTML = "";
+        window.Calendly.initInlineWidget({ url, parentElement: widget.current });
+      })
+      .catch(() => !cancelled && setState("error"));
+    // Filet de sécurité si l'événement « event_type_viewed » n'arrive pas
+    const t = setTimeout(() => setState((s) => (s === "loading" ? "ready" : s)), 6000);
+    return () => {
+      cancelled = true;
+      clearTimeout(t);
+    };
+  }, [visible, url]);
 
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
@@ -107,9 +127,31 @@ export default function Booking({ hideHeading = false }: { hideHeading?: boolean
                 Pose de vitres teintées
               </h3>
               <div className="mt-6 space-y-4 text-sm text-white/70">
-                <p className="flex items-center gap-3">
-                  <Clock className="h-5 w-5 text-gold" /> Durée selon la prestation choisie
-                </p>
+                <label className="block">
+                  <span className="text-xs uppercase tracking-[0.2em] text-white/45">Prestation</span>
+                  <select
+                    value={selected}
+                    onChange={(e) => setSelected(e.target.value)}
+                    className="mt-2 w-full rounded-xl border border-white/10 bg-ink/70 px-4 py-3 text-white outline-none transition focus:border-gold/60 focus:ring-2 focus:ring-gold/20"
+                  >
+                    <option value="">Choisir une prestation</option>
+                    {pricing.map((g) => (
+                      <optgroup key={g.title} label={g.title}>
+                        {g.offers.map((o) => (
+                          <option key={o.id} value={o.id}>
+                            {o.name} · {o.price} €
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))}
+                  </select>
+                </label>
+                {offer && (
+                  <p className="flex items-center gap-3">
+                    <Clock className="h-5 w-5 text-gold" />
+                    {offer.duration ? `Créneau de ${offer.duration}` : "Durée confirmée avec vous"} · {offer.price} €
+                  </p>
+                )}
                 <p className="flex items-center gap-3">
                   <MapPin className="h-5 w-5 text-gold" /> {site.area}
                 </p>
@@ -178,7 +220,7 @@ export default function Booking({ hideHeading = false }: { hideHeading?: boolean
                 <div className="flex min-h-[28rem] flex-col items-center justify-center gap-5 p-8 text-center">
                   <p className="text-white/60">Le calendrier n&apos;a pas pu se charger.</p>
                   <a
-                    href={site.calendlyUrl}
+                    href={calendlyFor(offer?.minutes)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="bg-gold rounded-full px-8 py-4 font-bold text-ink"
