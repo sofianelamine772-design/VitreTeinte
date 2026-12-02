@@ -22,7 +22,7 @@ export default function CtaBand() {
             </Link>
             <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2.5 rounded-full border border-white/15 px-7 py-4 font-semibold text-white transition hover:border-[#25D366]/60">
               <WhatsApp className="h-5 w-5 text-[#25D366]" />
-              Devis sur WhatsApp
+              WhatsApp
             </a>
           </div>
         </div>

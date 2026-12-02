@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { calendlyFor, site } from "@/lib/site";
+import { calendlyFor, site, whatsappUrl } from "@/lib/site";
 import { findOffer, pricing } from "@/lib/pricing";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
@@ -60,6 +60,12 @@ export default function Booking({ hideHeading = false, offerId }: { hideHeading?
   const [visible, setVisible] = useState(false);
   const [selected, setSelected] = useState(findOffer(offerId)?.id ?? "");
   const offer = findOffer(selected);
+  const minutes = offer?.minutes;
+  const choose = (id: string) => {
+    setSelected(id);
+    setBooked(false);
+    if (!id) setState("idle");
+  };
   const url = widgetUrl(calendlyFor(offer?.minutes), offer ? `${offer.name} (${offer.price} €)` : undefined);
 
   // Chargement différé : le script Calendly n'est téléchargé qu'à l'approche de la section
@@ -80,7 +86,8 @@ export default function Booking({ hideHeading = false, offerId }: { hideHeading?
 
   // (Re)charge le calendrier à l'ouverture et à chaque changement de prestation
   useEffect(() => {
-    if (!visible) return;
+    // Pas de calendrier tant que la prestation (donc la durée) n'est pas choisie
+    if (!visible || !minutes) return;
     let cancelled = false;
     setState("loading");
     loadScript()
@@ -97,7 +104,7 @@ export default function Booking({ hideHeading = false, offerId }: { hideHeading?
       cancelled = true;
       clearTimeout(t);
     };
-  }, [visible, url]);
+  }, [visible, url, minutes]);
 
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
@@ -131,10 +138,10 @@ export default function Booking({ hideHeading = false, offerId }: { hideHeading?
                   <span className="text-xs uppercase tracking-[0.2em] text-white/45">Prestation</span>
                   <select
                     value={selected}
-                    onChange={(e) => setSelected(e.target.value)}
+                    onChange={(e) => choose(e.target.value)}
                     className="mt-2 w-full rounded-xl border border-white/10 bg-ink/70 px-4 py-3 text-white outline-none transition focus:border-gold/60 focus:ring-2 focus:ring-gold/20"
                   >
-                    <option value="">Choisir une prestation</option>
+                    <option value="">— Choisissez votre prestation —</option>
                     {pricing.map((g) => (
                       <optgroup key={g.title} label={g.title}>
                         {g.offers.map((o) => (
@@ -149,7 +156,7 @@ export default function Booking({ hideHeading = false, offerId }: { hideHeading?
                 {offer && (
                   <p className="flex items-center gap-3">
                     <Clock className="h-5 w-5 text-gold" />
-                    {offer.duration ? `Créneau de ${offer.duration}` : "Durée confirmée avec vous"} · {offer.price} €
+                    {offer.duration ? `Créneau de ${offer.duration}` : "Durée sur devis"} · {offer.price} €
                   </p>
                 )}
                 <p className="flex items-center gap-3">
@@ -198,7 +205,68 @@ export default function Booking({ hideHeading = false, offerId }: { hideHeading?
                 </div>
               )}
 
-              {state !== "ready" && state !== "error" && (
+              {!offer && (
+                <div className="absolute inset-0 z-20 overflow-y-auto bg-coal p-5 sm:p-8">
+                  <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Étape 1</p>
+                  <p className="font-display mt-2 text-xl uppercase text-white sm:text-2xl">Choisissez votre prestation</p>
+                  <p className="mt-2 text-sm text-white/50">
+                    Le calendrier affichera ensuite les créneaux à la bonne durée.
+                  </p>
+                  <div className="mt-6 space-y-6">
+                    {pricing.map((g) => (
+                      <div key={g.title}>
+                        <p className="mb-2.5 text-xs uppercase tracking-[0.2em] text-white/40">{g.title}</p>
+                        <div className="grid gap-2.5 sm:grid-cols-2">
+                          {g.offers.map((o) => (
+                            <button
+                              key={o.id}
+                              type="button"
+                              onClick={() => choose(o.id)}
+                              className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-colors ${
+                                o.promo
+                                  ? "border-gold/50 bg-gold/[0.07] hover:border-gold"
+                                  : "border-white/10 bg-ink/60 hover:border-gold/50"
+                              }`}
+                            >
+                              <span className="min-w-0">
+                                <span className="block text-sm font-semibold text-white">{o.name}</span>
+                                <span className="mt-0.5 flex items-center gap-1.5 text-xs text-white/45">
+                                  <Clock className="h-3.5 w-3.5 text-gold" />
+                                  {o.duration ?? "Durée sur devis"}
+                                </span>
+                              </span>
+                              <span className="font-display shrink-0 text-lg text-gold-light">{o.price}€</span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {offer && !offer.minutes && (
+                <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-5 bg-coal p-8 text-center">
+                  <p className="font-display text-xl uppercase text-white">{offer.name}</p>
+                  <p className="max-w-sm text-white/55">
+                    La durée de cette prestation dépend de l&apos;état du véhicule. Envoyez-nous une photo sur
+                    WhatsApp : on vous confirme le prix et un créneau.
+                  </p>
+                  <a
+                    href={whatsappUrl(`Bonjour, je souhaite un rendez-vous pour : ${offer.name} (${offer.price} €).`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 font-semibold text-white transition hover:brightness-110"
+                  >
+                    Demander un créneau sur WhatsApp
+                  </a>
+                  <button type="button" onClick={() => choose("")} className="text-sm text-white/45 underline underline-offset-4 hover:text-white">
+                    Choisir une autre prestation
+                  </button>
+                </div>
+              )}
+
+              {offer?.minutes && state !== "ready" && state !== "error" && (
                 <div
                   className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-6 bg-coal p-8"
                   role="status"
