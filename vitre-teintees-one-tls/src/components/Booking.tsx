@@ -27,10 +27,10 @@ const widgetUrl = (base: string, note?: string) =>
     background_color: "0c0c0d",
     text_color: "e9e9eb",
     primary_color: "d4a64a",
-    // La prestation choisie est transmise en paramètre UTM : Calendly l'affiche
-    // dans le détail du rendez-vous, sans toucher aux champs du formulaire
-    // (a1 remplissait la 1ʳᵉ question, devenue « Numéro de téléphone »).
-    ...(note ? { utm_source: "site", utm_campaign: note } : {}),
+    // Prestation choisie : pré-remplit la 2ᵉ question du formulaire Calendly
+    // (a2 = « Prestation » ; la 1ʳᵉ, a1, est « Numéro de téléphone » et reste vide).
+    // Doublée en UTM pour la retrouver même si la question est absente.
+    ...(note ? { a2: note, utm_source: "site", utm_campaign: note } : {}),
   })
     .toString()
     .replace(/\+/g, "%20")}`;
@@ -142,7 +142,15 @@ export default function Booking({ hideHeading = false, offerId }: { hideHeading?
                   <span className="text-xs uppercase tracking-[0.2em] text-white/45">Prestation</span>
                   <select
                     value={selected}
-                    onChange={(e) => choose(e.target.value)}
+                    onChange={(e) => {
+                      choose(e.target.value);
+                      // Sur mobile le calendrier est sous cette carte : on y descend directement
+                      if (e.target.value && window.matchMedia("(max-width: 1023px)").matches) {
+                        requestAnimationFrame(() =>
+                          wrapper.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+                        );
+                      }
+                    }}
                     className="mt-2 w-full rounded-xl border border-white/10 bg-ink/70 px-4 py-3 text-white outline-none transition focus:border-gold/60 focus:ring-2 focus:ring-gold/20"
                   >
                     <option value="">— Choisissez votre prestation —</option>
@@ -200,6 +208,7 @@ export default function Booking({ hideHeading = false, offerId }: { hideHeading?
           <Reveal delay={150}>
             <div
               ref={wrapper}
+              id="calendly"
               className="border-gold-gradient relative overflow-hidden rounded-2xl"
             >
               {booked && (

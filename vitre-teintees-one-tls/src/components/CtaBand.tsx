@@ -16,7 +16,7 @@ export default function CtaBand() {
             Réservez votre créneau en ligne en 1 minute ou demandez un devis gratuit sur WhatsApp.
           </p>
           <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href="/reservation" className="bg-gold group inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 font-bold text-ink transition hover:brightness-110">
+            <Link href="/reservation#calendly" className="bg-gold group inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 font-bold text-ink transition hover:brightness-110">
               Réserver un créneau
               <Arrow className="h-4 w-4 transition group-hover:translate-x-1" />
             </Link>

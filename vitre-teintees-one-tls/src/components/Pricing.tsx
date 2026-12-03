@@ -26,7 +26,7 @@ export default function Pricing({ hideHeading = false }: { hideHeading?: boolean
                   {group.offers.map((o) => (
                     <li key={o.id}>
                       <Link
-                        href={`/reservation?prestation=${o.id}#reservation`}
+                        href={`/reservation?prestation=${o.id}#calendly`}
                         className={`group relative block rounded-xl border p-4 transition-colors ${
                           o.promo
                             ? "border-gold/60 bg-gold/[0.08] hover:border-gold"
@@ -70,7 +70,7 @@ export default function Pricing({ hideHeading = false }: { hideHeading?: boolean
         <Reveal>
           <div className="mt-10 flex flex-col items-center gap-4 text-center">
             <Link
-              href="/reservation"
+              href="/reservation#calendly"
               className="bg-gold group inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 font-bold text-ink transition hover:brightness-110"
             >
               Réserver un créneau

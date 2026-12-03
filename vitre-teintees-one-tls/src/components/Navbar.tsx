@@ -87,7 +87,7 @@ export default function Navbar() {
               <WhatsApp className="h-5 w-5" />
             </a>
             <Link
-              href="/reservation"
+              href="/reservation#calendly"
               className="bg-gold hidden rounded-full px-5 py-2.5 text-sm font-bold text-ink transition hover:brightness-110 sm:inline-block"
             >
               Réserver
@@ -160,7 +160,7 @@ export default function Navbar() {
           }`}
           style={{ transitionDelay: open ? "300ms" : "0ms" }}
         >
-          <Link href="/reservation" onClick={close} className="bg-gold block rounded-xl py-4 text-center font-bold text-ink">
+          <Link href="/reservation#calendly" onClick={close} className="bg-gold block rounded-xl py-4 text-center font-bold text-ink">
             Réserver un créneau
           </Link>
           <div className="grid grid-cols-2 gap-3">

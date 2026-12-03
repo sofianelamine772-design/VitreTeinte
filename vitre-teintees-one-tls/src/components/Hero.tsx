@@ -38,7 +38,7 @@ export default function Hero() {
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
             <Link
-              href="/reservation"
+              href="/reservation#calendly"
               className="bg-gold group inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 font-bold text-ink shadow-lg shadow-gold/10 transition hover:brightness-110"
             >
               Réserver un créneau

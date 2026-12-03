@@ -80,7 +80,7 @@ export default function VideoShowcase() {
             ))}
           </ul>
           <Link
-            href="/reservation"
+            href="/reservation#calendly"
             className="bg-gold group mt-8 inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 font-bold text-ink transition hover:brightness-110"
           >
             Réserver un créneau
