@@ -27,9 +27,13 @@ const widgetUrl = (base: string, note?: string) =>
     background_color: "0c0c0d",
     text_color: "e9e9eb",
     primary_color: "d4a64a",
-    // Pré-remplit la première question du formulaire Calendly, s'il y en a une
-    ...(note ? { a1: note } : {}),
-  }).toString()}`;
+    // La prestation choisie est transmise en paramètre UTM : Calendly l'affiche
+    // dans le détail du rendez-vous, sans toucher aux champs du formulaire
+    // (a1 remplissait la 1ʳᵉ question, devenue « Numéro de téléphone »).
+    ...(note ? { utm_source: "site", utm_campaign: note } : {}),
+  })
+    .toString()
+    .replace(/\+/g, "%20")}`;
 
 function loadScript(): Promise<void> {
   if (window.Calendly) return Promise.resolve();
