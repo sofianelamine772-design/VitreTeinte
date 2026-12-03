@@ -10,16 +10,16 @@ export const site = {
   snapchat: "AUTO-TLS31",
   snapchatUrl: "https://www.snapchat.com/add/auto-tls31",
   // Calendrier par défaut (prestations sans durée fixe, comme le ciel de toit)
-  calendlyUrl: "https://calendly.com/latiguiauto-31/15-minute-clone",
+  calendlyUrl: "https://calendly.com/dz-autofrance31/15-minute-clone",
   // Un événement Calendly par durée de prestation, en minutes.
   // Attention : les liens Calendly ne correspondent pas à leur durée (événements dupliqués),
   // vérifiés le 1er décembre 2026 via Calendly.
   calendlyEvents: {
-    15: "https://calendly.com/latiguiauto-31/30min", // « 15 minute »
-    30: "https://calendly.com/latiguiauto-31/15-minute-clone", // « 30 minute »
-    45: "https://calendly.com/latiguiauto-31/30-minute-clone", // « 45 minute »
-    60: "https://calendly.com/latiguiauto-31/45-minute-clone", // « 1 heure »
-    90: "https://calendly.com/latiguiauto-31/1-heure-clone", // « 1 heure 30 minute »
+    15: "https://calendly.com/dz-autofrance31/30min", // « 15 minute »
+    30: "https://calendly.com/dz-autofrance31/15-minute-clone", // « 30 minute »
+    45: "https://calendly.com/dz-autofrance31/30-minute-clone", // « 45 minute »
+    60: "https://calendly.com/dz-autofrance31/45-minute-clone", // « 1 heure »
+    90: "https://calendly.com/dz-autofrance31/1-heure-clone", // « 1 heure 30 minute »
   } as Record<number, string>,
   // TODO: remplacer par le vrai numéro WhatsApp, format international sans « + » ni espaces
   whatsapp: "33600000000",
