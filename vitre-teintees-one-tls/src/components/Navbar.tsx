@@ -61,7 +61,7 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <ul className="hidden items-center gap-7 lg:flex">
+          <ul className="hidden items-center gap-5 lg:flex xl:gap-7">
             {nav.map((l) => (
               <li key={l.href}>
                 <Link
