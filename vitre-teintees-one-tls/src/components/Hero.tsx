@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site, whatsappUrl } from "@/lib/site";
-import { Arrow, Check, WhatsApp } from "./Icons";
+import { Arrow, Check, Nut, WhatsApp } from "./Icons";
 
 const stats = [
   { value: "99 %", label: "des UV bloqués" },
@@ -36,7 +36,7 @@ export default function Hero() {
             et une protection UV maximale, à partir de <span className="font-semibold text-white">25 €</span>.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
             <Link
               href="/reservation#calendly"
               className="bg-gold group inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 font-bold text-ink shadow-lg shadow-gold/10 transition hover:brightness-110"
@@ -53,6 +53,13 @@ export default function Hero() {
               <WhatsApp className="h-5 w-5 text-[#25D366]" />
               WhatsApp
             </a>
+            <Link
+              href="/pieces"
+              className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-gold/40 bg-gold/[0.04] px-7 py-4 font-semibold text-gold-light transition hover:border-gold hover:bg-gold/10"
+            >
+              <Nut className="h-5 w-5" />
+              Demande de pièce carrosserie
+            </Link>
           </div>
 
           <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2.5 text-sm text-white/55 lg:justify-start">

@@ -65,6 +65,11 @@ body {
   background-clip: text;
   color: transparent;
 }
+/* Les icônes SVG ne peuvent pas porter un dégradé « texte » : couleur dorée unie */
+svg.text-gold {
+  background: none;
+  color: var(--color-gold-light);
+}
 
 /* Texte chromé argenté */
 .text-chrome {
