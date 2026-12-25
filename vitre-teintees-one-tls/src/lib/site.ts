@@ -9,9 +9,6 @@ export const site = {
   area: "Toulouse & Haute-Garonne (31)",
   snapchat: "AUTO-TLS31",
   snapchatUrl: "https://www.snapchat.com/add/auto-tls31",
-  // TODO: nom d'utilisateur Instagram, sans « @ » (ex. "dz.autofrance31").
-  // Utilisé par la demande de pièces carrosserie pour ouvrir la conversation privée.
-  instagram: "",
   // Calendrier par défaut (prestations sans durée fixe, comme le ciel de toit)
   calendlyUrl: "https://calendly.com/dz-autofrance31/15-minute-clone",
   // Un événement Calendly par durée de prestation, en minutes.
@@ -39,11 +36,6 @@ export const site = {
 
 export const whatsappUrl = (text = "Bonjour, je souhaite un devis pour la teinte de mes vitres.") =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
-
-// Ouvre directement la conversation Instagram (app sur mobile, instagram.com sur ordinateur).
-// Instagram ne permet pas de pré-remplir le message : le texte est copié avant l'ouverture.
-export const instagramDmUrl = () =>
-  site.instagram ? `https://ig.me/m/${site.instagram}` : "https://www.instagram.com/direct/inbox/";
 
 export const nav = [
   { href: "/services", label: "Services" },

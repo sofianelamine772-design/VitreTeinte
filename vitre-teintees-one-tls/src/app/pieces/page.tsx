@@ -4,7 +4,7 @@ import PartsRequest from "@/components/PartsRequest";
 
 export const metadata: Metadata = {
   title: "Pièces carrosserie",
-  description: "Pare-choc, rétroviseur, phare, aile… Demandez votre pièce carrosserie auto avec votre plaque d'immatriculation, réponse sur Instagram.",
+  description: "Pare-choc, rétroviseur, phare, aile… Demandez votre pièce carrosserie auto avec votre plaque d'immatriculation, réponse sur WhatsApp.",
 };
 
 export default function Page() {
@@ -14,7 +14,7 @@ export default function Page() {
         eyebrow="Pièces carrosserie"
         title="Pièces"
         highlight="carrosserie"
-        text="Pare-choc, rétro, phare, aile… Indiquez la pièce et votre plaque : on vous répond avec un prix sur Instagram."
+        text="Pare-choc, rétro, phare, aile… Indiquez la pièce et votre plaque : on vous répond avec un prix sur WhatsApp."
       />
       <PartsRequest hideHeading />
     </>
