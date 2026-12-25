@@ -135,7 +135,7 @@ export default function PartsRequest({
                 ))}
               </div>
 
-              <div className="mt-6 grid gap-6 md:grid-cols-2">
+              <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
                 <label className="block">
                   <span className="text-xs uppercase tracking-[0.2em] text-white/45">
                     Plaque d&apos;immatriculation{" "}
@@ -163,7 +163,7 @@ export default function PartsRequest({
                       spellCheck={false}
                       inputMode="text"
                       aria-invalid={touched && !plateValid}
-                      className="min-w-0 flex-1 bg-white px-4 py-3.5 text-center font-display text-xl tracking-[0.12em] text-ink outline-none placeholder:text-ink/25"
+                      className="w-0 min-w-0 flex-1 bg-white px-4 py-3.5 text-center font-display text-xl tracking-[0.12em] text-ink outline-none placeholder:text-ink/25"
                     />
                     <span className="flex w-11 shrink-0 items-center justify-center bg-[#003399] text-[11px] font-bold text-white">
                       31
