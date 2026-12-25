@@ -4,7 +4,7 @@ import PartsRequest from "@/components/PartsRequest";
 
 export const metadata: Metadata = {
   title: "Pièces carrosserie",
-  description: "Pare-choc, rétroviseur, phare, aile… Demandez votre pièce carrosserie auto avec votre plaque d'immatriculation, réponse sur WhatsApp.",
+  description: "Pare-choc, rétroviseur, phare, aile… Fourniture et montage de pièces carrosserie auto à Toulouse : demandez votre pièce avec votre plaque d'immatriculation, réponse sur WhatsApp.",
 };
 
 export default function Page() {
@@ -14,7 +14,7 @@ export default function Page() {
         eyebrow="Pièces carrosserie"
         title="Pièces"
         highlight="carrosserie"
-        text="Pare-choc, rétro, phare, aile… Indiquez la pièce et votre plaque : on vous répond avec un prix sur WhatsApp."
+        text="Pare-choc, rétro, phare, aile… On trouve la pièce et on peut aussi la monter. Indiquez-la avec votre plaque : réponse avec un prix sur WhatsApp."
       />
       <PartsRequest hideHeading />
     </>

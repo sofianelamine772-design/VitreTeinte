@@ -4,7 +4,7 @@ import { useState, type MouseEvent } from "react";
 import { site, whatsappUrl } from "@/lib/site";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
-import { Car, WhatsApp, Wrench } from "./Icons";
+import { Car, Check, Nut, WhatsApp, Wrench } from "./Icons";
 
 const suggestions = [
   "Pare-choc avant",
@@ -89,7 +89,7 @@ export default function PartsRequest({
             eyebrow="Pièces carrosserie"
             title="La pièce qu'il vous faut,"
             highlight="on la trouve"
-            text="Pare-choc, rétro, phare, aile… Indiquez la pièce et votre plaque : on vous répond avec un prix sur WhatsApp."
+            text="Pare-choc, rétro, phare, aile… On trouve la pièce et on peut aussi la monter. Indiquez la pièce et votre plaque : on vous répond avec un prix sur WhatsApp."
           />
         )}
 
@@ -231,6 +231,32 @@ export default function PartsRequest({
                 </p>
               )}
             </form>
+          </Reveal>
+
+          <Reveal delay={60}>
+            <div className="relative overflow-hidden rounded-2xl border border-gold/30 bg-[linear-gradient(110deg,rgba(212,166,74,0.14),rgba(212,166,74,0.03)_60%)] p-5 sm:flex sm:items-center sm:gap-6 sm:p-7">
+              <div className="flex items-center gap-4 sm:flex-1">
+                <span className="bg-gold grid h-12 w-12 shrink-0 place-items-center rounded-xl text-ink">
+                  <Nut className="h-6 w-6" />
+                </span>
+                <div>
+                  <p className="font-display text-lg uppercase text-white sm:text-xl">
+                    Montage des pièces
+                  </p>
+                  <p className="mt-0.5 text-sm leading-relaxed text-white/60 sm:text-[15px]">
+                    On trouve votre pièce et on peut aussi la monter sur votre véhicule.
+                  </p>
+                </div>
+              </div>
+              <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/75 sm:mt-0 sm:shrink-0 sm:flex-col">
+                {["Pièce fournie et posée", "Travail soigné"].map((t) => (
+                  <li key={t} className="flex items-center gap-2">
+                    <Check className="h-4 w-4 text-gold-light" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </Reveal>
 
           <Reveal delay={120}>

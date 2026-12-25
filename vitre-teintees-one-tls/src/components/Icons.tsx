@@ -139,3 +139,9 @@ export const Wrench = (p: P) => (
     <path d="M14.7 6.3L17 4l3 3-2.3 2.3" />
   </svg>
 );
+export const Nut = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" />
+    <circle cx="12" cy="12" r="3.2" />
+  </svg>
+);
