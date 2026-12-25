@@ -6,18 +6,11 @@ import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { Car, Check, Nut, WhatsApp, Wrench } from "./Icons";
 
-const suggestions = [
-  "Pare-choc avant",
-  "Pare-choc arrière",
-  "Rétroviseur",
-  "Phare avant",
-  "Feu arrière",
-  "Aile avant",
-  "Capot",
-  "Calandre",
-  "Portière",
-  "Hayon / coffre",
-];
+// Type de demande : pièce de carrosserie ou autre pièce auto
+const kinds = [
+  { id: "Carrosserie", placeholder: "Ex. pare-choc avant" },
+  { id: "Pièce", placeholder: "Ex. phare avant gauche" },
+] as const;
 
 const sides = ["Gauche", "Droite", "Les deux"] as const;
 
@@ -46,6 +39,7 @@ export default function PartsRequest({
 }: {
   hideHeading?: boolean;
 }) {
+  const [kind, setKind] = useState<(typeof kinds)[number]["id"]>("Carrosserie");
   const [part, setPart] = useState("");
   const [plate, setPlate] = useState("");
   const [side, setSide] = useState<string>("");
@@ -58,8 +52,9 @@ export default function PartsRequest({
 
   const message = [
     `Bonjour ${site.name} 👋`,
-    "Je recherche une pièce carrosserie :",
+    "Je fais une demande de pièce :",
     "",
+    `🧩 Type : ${kind}`,
     `🔧 Pièce : ${part.trim() || "…"}`,
     `🚗 Immatriculation : ${plate || "…"}`,
     ...(side ? [`↔️ Côté : ${side}`] : []),
@@ -104,36 +99,44 @@ export default function PartsRequest({
                 Votre demande
               </p>
 
-              <label className="mt-5 block">
+              <div className="mt-5">
+                <span className="text-xs uppercase tracking-[0.2em] text-white/45">
+                  Type de demande <span className="text-gold">*</span>
+                </span>
+                <div className="mt-2 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Type de demande">
+                  {kinds.map((k) => (
+                    <button
+                      key={k.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={kind === k.id}
+                      onClick={() => setKind(k.id)}
+                      className={`rounded-xl border py-3.5 text-[15px] font-semibold transition ${
+                        kind === k.id
+                          ? "border-gold bg-gold/15 text-gold-light"
+                          : "border-white/10 text-white/60 hover:border-white/25 hover:text-white"
+                      }`}
+                    >
+                      {k.id}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <label className="mt-6 block">
                 <span className="text-xs uppercase tracking-[0.2em] text-white/45">
                   Pièce recherchée <span className="text-gold">*</span>
                 </span>
                 <input
                   value={part}
                   onChange={(e) => setPart(e.target.value)}
-                  placeholder="Ex. pare-choc avant"
+                  placeholder={kinds.find((k) => k.id === kind)?.placeholder}
                   autoComplete="off"
                   maxLength={80}
                   aria-invalid={touched && !partOk}
                   className={`${field} ${touched && !partOk ? "border-red-500/70" : "border-white/10"}`}
                 />
               </label>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {suggestions.map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => setPart(s)}
-                    className={`rounded-full border px-3 py-1.5 text-[13px] transition ${
-                      part === s
-                        ? "border-gold bg-gold/15 text-gold-light"
-                        : "border-white/10 text-white/60 hover:border-white/25 hover:text-white"
-                    }`}
-                  >
-                    {s}
-                  </button>
-                ))}
-              </div>
 
               <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
                 <label className="block">
